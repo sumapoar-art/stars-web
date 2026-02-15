@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Stars – Web Oficial</title>
+
+  <style>
+    /* FUENTE K-POP */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffe6ff;
+      color: #4a2c6d;
+      overflow-x: hidden;
+    }
+
+    /* HEADER CON FOTO DE FONDO */
+    header {
+      text-align: center;
+      padding: 250px 10px;
+      background-image: url('grupo.jpg'); /* FOTO DEL GRUPO */
+      background-size: cover;
+      background-position: center 10%;
+      background-repeat: no-repeat;
+      color: #ffffff;
+      position: relative;
+      box-shadow: 0 0 20px #ffb3f6;
+    }
+
+    /* Capa oscura para que se lea bien el texto */
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(2px);
+    }
+
+    header * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-size: 5rem;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #ff66ff; }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 3rem;
+      color: #ffffff;
+      text-shadow: 0 0 10px #ff66ff;
+    }
+
+    /* SECCIONES CON COLORES */
+    section {
+      padding: 40px 20px;
+      margin: 30px auto;
+      width: 85%;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #identidad { background: #ffe1ff; }
+    #integrantes { background: #e8d4ff; }
+    #estilo { background: #ffd9f2; }
+    #fandom { background: #e3c8ff; }
+    #dia-fan { background: #ffd6f9; }
+    #bobby { background: #e8d4ff; }
+    #metas { background: #ffe1ff; }
+
+    /* BOTONES QUE BRILLAN */
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #ff66ff;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 10px #ff66ff;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 20px #ff33ff;
+      transform: scale(1.05);
+    }
+
+    /* FOTOS DEL GRUPO */
+    .fotos {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .fotos img {
+      width: 200px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 0 15px #ffb3f6;
+      transition: 0.3s;
+    }
+
+    .fotos img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px #ff66ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #caa6ff;
+      color: white;
+      margin-top: 40px;
+      font-weight: bold;
+      text-shadow: 0 0 5px #ff66ff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BOTÓN PARA REPRODUCIR MÚSICA -->
+  <button id="playMusic" class="btn" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;">
+    🎵 Play
+  </button>
+
+  <audio id="bgMusic" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <header>
+    <div class="logo">⭐✨💜</div>
+    <h1>STARS – Web Oficial</h1>
+    <p>Brillamos juntas como un verdadero grupo K‑Pop ✨</p>
+  </header>
+
+  <!-- IDENTIDAD -->
+  <section id="identidad">
+    <h2>Identidad del grupo</h2>
+    <p><strong>Nombre:</strong> Stars</p>
+    <p><strong>Colores oficiales:</strong> Morado, plata y blanco</p>
+    <p><strong>Estilo visual:</strong> Aesthetic brillante, galaxia y glitter</p>
+  </section>
+
+  <!-- FOTOS DEL GRUPO -->
+  <section id="fotos">
+    <h2>Fotos del grupo</h2>
+    <div class="fotos">
+      <img src="foto1.jpg" alt="Foto 1">
+      <img src="foto2.jpg" alt="Foto 2">
+      <img src="foto3.jpg" alt="Foto 3">
+    </div>
+  </section>
+
+  <!-- INTEGRANTES -->
+  <section id="integrantes">
+    <h2>Integrantes</h2>
+    <ul>
+      <li><strong>Susana</strong> – Energía, coordinación y creatividad</li>
+      <li><strong>Integrante 2</strong> – (añade su rol)</li>
+      <li><strong>Integrante 3</strong> – (añade su rol)</li>
+      <li><strong>Integrante 4</strong> – (añade su rol)</li>
+    </ul>
+  </section>
+
+  <!-- ESTILO ARTÍSTICO -->
+  <section id="estilo">
+    <h2>Estilo artístico</h2>
+    <p><strong>Música favorita:</strong> Pop, K‑Pop y música latina.</p>
+    <p><strong>Vibe:</strong> Pop chic con mucha energía.</p>
+  </section>
+
+  <!-- FANDOM -->
+  <section id="fandom">
+    <h2>Fandom: StarLights</h2>
+    <p><strong>Emoji:</strong> ✨⭐💜</p>
+    <p><strong>Color:</strong> Lila claro</p>
+    <p>Los StarLights son los fans que iluminan nuestro camino.</p>
+  </section>
+
+  <!-- DÍA DEL FAN -->
+  <section id="dia-fan">
+    <h2>StarLight Day – 15 de junio</h2>
+    <p>Un día para celebrar a nuestros fans.</p>
+    <p><em>“Gracias por iluminar nuestro camino.”</em></p>
+  </section>
+
+  <!-- BOBBY -->
+  <section id="bobby">
+    <h2>Fan especial</h2>
+    <p><strong>Bobby</strong> es el fan número 1 y símbolo del fandom.</p>
+  </section>
+
+  <!-- METAS -->
+  <section id="metas">
+    <h2>Metas y sueños</h2>
+    <ul>
+      <li>Aprender una coreografía nueva.</li>
+      <li>Hacer una actuación especial.</li>
+      <li>Grabar un vídeo profesional.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Stars ✨ – “Brillamos juntas”
+  </footer>
+
+  <!-- ANIMACIÓN AL HACER SCROLL -->
+  <script>
+    const sections = document.querySelectorAll("section");
+    const showOnScroll = () => {
+      const trigger = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < trigger) sec.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", showOnScroll);
+    showOnScroll();
+  </script>
+
+  <!-- SCRIPT DE LA MÚSICA -->
+  <script>
+    document.getElementById("playMusic").addEventListener("click", () => {
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.5;
+      music.play();
+    });
+  </script>
+
+</body>
+</html>
